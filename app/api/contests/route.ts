@@ -7,14 +7,16 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const { userId } = await auth();
+  const { userId } = auth();
+
   if (!userId) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
   const body = await request.json();
+
   return backendFetch("/api/contests", {
     method: "POST",
-    body: JSON.stringify({ ...body, organiserId: userId })
+    body: JSON.stringify({ ...body, organiserId: userId }),
   });
 }

@@ -179,13 +179,13 @@ export default function CreateContestPage() {
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
           {activeTab === "contest" ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 md:col-span-2 xl:col-span-3">
+              {/* <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 md:col-span-2 xl:col-span-3">
                 <div className="flex items-center gap-2 text-slate-200">
                   <ShieldIcon size={16} className="text-emerald-300" />
                   <span className="font-medium">Contest shell</span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">Choose the schedule, access mode, and scoring rules. Everything else follows from these basics.</p>
-              </div>
+              </div> */}
               <Field label="Contest name">
                 <input value={name} onChange={(e) => setName(e.target.value)} className={inputClassName} placeholder="Weekly Algo Arena" required />
               </Field>
@@ -251,8 +251,8 @@ export default function CreateContestPage() {
         <div className="sticky bottom-0 z-20 shrink-0 border-t border-slate-800 bg-slate-950/95 px-4 py-3 backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm text-slate-300">
-              {successHint ? <CheckCircleIcon size={16} className="text-emerald-300" /> : <ClockIcon size={16} className="text-slate-500" />}
-              <span>{successHint || "Your save and cancel buttons stay here so they are always easy to reach."}</span>
+              {/* {successHint ? <CheckCircleIcon size={16} className="text-emerald-300" /> : <ClockIcon size={16} className="text-slate-500" />} */}
+              {/* <span>{successHint || "Your save and cancel buttons stay here so they are always easy to reach."}</span> */}
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
               <button type="button" onClick={() => router.back()} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:border-slate-500 w-full sm:w-auto">

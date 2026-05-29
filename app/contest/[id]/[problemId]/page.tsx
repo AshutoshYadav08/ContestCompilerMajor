@@ -371,7 +371,7 @@ export default function ProblemPage() {
                 <button type="button" onClick={() => setActiveTab("statement")} className={`rounded-md px-3 py-1.5 text-sm ${activeTab === "statement" ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>Statement</button>
                 <button type="button" onClick={() => setActiveTab("submissions")} className={`rounded-md px-3 py-1.5 text-sm ${activeTab === "submissions" ? "bg-slate-800 text-white" : "text-slate-400 hover:text-slate-200"}`}>Submissions</button>
               </div>
-              <div className="text-xs text-slate-400">{maxSubmissions > 0 ? `Submissions left: ${submissionsLeft}` : `Submissions: ${mySubmissions.length}`}</div>
+              {/* <div className="text-xs text-slate-400">{maxSubmissions > 0 ? `Submissions left: ${submissionsLeft}` : `Submissions: ${mySubmissions.length}`}</div> */}
             </div>
           </div>
 
@@ -456,7 +456,7 @@ export default function ProblemPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Code editor</h2>
-                <p className="text-xs text-slate-500">Run uses the sample test case by default. Submit checks hidden tests only.</p>
+                {/* <p className="text-xs text-slate-500">Run uses the sample test case by default. Submit checks hidden tests only.</p> */}
               </div>
               <select value={languageId} onChange={(event) => handleLanguageChange(Number(event.target.value))} disabled={judgePending} className="rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 disabled:cursor-not-allowed disabled:opacity-60">
                 {availableLanguages.map((language) => <option key={language.id} value={language.id}>{language.label}</option>)}

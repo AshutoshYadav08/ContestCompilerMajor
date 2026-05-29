@@ -187,14 +187,13 @@ export default function HomePage() {
         <div className="flex items-center gap-2 text-lg font-semibold text-emerald-300">
           <TrophyIcon size={18} /> Available contests
         </div>
-        <p className="mt-2 text-sm text-slate-400">Live and upcoming contests appear here. Past contests are hidden.</p>
         {liveContests.length === 0 && upcomingContests.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-slate-700 bg-slate-950/50 p-5 text-sm text-slate-400">
             <div className="flex items-center gap-2 text-slate-300">
               <SparklesIcon size={16} className="text-emerald-300" />
               No contests yet.
             </div>
-            <p className="mt-2">Organisers can create the first contest from the organiser dashboard.</p>
+            {/* <p className="mt-2">Organisers can create the first contest from the organiser dashboard.</p> */}
           </div>
         ) : (
           <div className="mt-4 space-y-5">

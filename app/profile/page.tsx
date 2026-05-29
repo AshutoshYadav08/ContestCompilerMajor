@@ -65,7 +65,7 @@ export default function ProfilePage() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+        {/* <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
           <p className="text-sm font-medium text-slate-200">Available dashboards</p>
           <div className="mt-3 flex flex-wrap gap-2 text-sm text-slate-200">
             {(user.roles?.length ? user.roles : [user.role]).map((role) => (
@@ -74,7 +74,7 @@ export default function ProfilePage() {
               </span>
             ))}
           </div>
-        </div>
+        </div> */}
       </aside>
 
       <form
