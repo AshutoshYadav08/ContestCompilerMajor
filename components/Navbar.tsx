@@ -72,7 +72,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-semibold text-emerald-300">
-            <LayoutIcon className="text-emerald-400" />
+            <img className="h-8 w-8" src="web-app-manifest-512x512.png" alt="" />
             <span>Contest Compiler</span>
           </Link>
 

@@ -11,6 +11,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="apple-mobile-web-app-title" content="Contest Compiler" />
+      </head>
+      
       <body>
         <Providers>
           <Navbar />
