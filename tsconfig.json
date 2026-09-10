@@ -26,6 +26,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@convex-api": [
+        "./backend-api/convex/_generated/api"
       ]
     }
   },

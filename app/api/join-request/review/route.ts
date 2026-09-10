@@ -1,4 +1,4 @@
-import { backendFetch } from "@/app/api/_lib/backend";
+import { api, fetchMutation } from "@/app/api/_lib/convex";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -9,8 +9,17 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
-  return backendFetch("/api/join-request/review", {
-    method: "POST",
-    body: JSON.stringify({ ...body, organiserId: userId })
-  });
+  try {
+    const result = await fetchMutation(api.contests.reviewJoinRequest, {
+      requestId: body.requestId,
+      status: body.status,
+      organiserId: userId
+    });
+    return NextResponse.json(result);
+  } catch (error) {
+    return NextResponse.json(
+      { message: error instanceof Error ? error.message : "Could not review join request" },
+      { status: 400 }
+    );
+  }
 }

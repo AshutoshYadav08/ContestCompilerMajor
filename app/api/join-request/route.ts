@@ -1,4 +1,4 @@
-import { backendFetch } from "@/app/api/_lib/backend";
+import { api, fetchMutation } from "@/app/api/_lib/convex";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -9,8 +9,16 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
-  return backendFetch("/api/join-request", {
-    method: "POST",
-    body: JSON.stringify({ ...body, participantId: userId })
-  });
+  try {
+    const result = await fetchMutation(api.contests.requestJoin, {
+      contestId: body.contestId,
+      participantId: userId
+    });
+    return NextResponse.json(result, { status: 201 });
+  } catch (error) {
+    return NextResponse.json(
+      { message: error instanceof Error ? error.message : "Could not send join request" },
+      { status: 400 }
+    );
+  }
 }

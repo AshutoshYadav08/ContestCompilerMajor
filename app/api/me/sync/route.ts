@@ -1,4 +1,4 @@
-import { backendJson } from "@/app/api/_lib/backend";
+import { api, fetchMutation } from "@/app/api/_lib/convex";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
@@ -27,12 +27,12 @@ export async function POST() {
   };
 
   try {
-    const profile = await backendJson("/api/profile/sync", {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
+    const profile = await fetchMutation(api.users.syncFromClerk, payload);
     return NextResponse.json(profile);
   } catch (error) {
-    return NextResponse.json({ message: error instanceof Error ? error.message : "Could not sync profile" }, { status: 500 });
+    return NextResponse.json(
+      { message: error instanceof Error ? error.message : "Could not sync profile" },
+      { status: 500 }
+    );
   }
 }

@@ -1,4 +1,4 @@
-import { getBackendUrl } from "@/app/api/_lib/backend";
+import { api, fetchMutation, fetchQuery } from "@/app/api/_lib/convex";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -9,15 +9,17 @@ export async function GET() {
   }
 
   try {
-    const response = await fetch(getBackendUrl(`/api/profile?id=${encodeURIComponent(userId)}`), {
-      headers: { Accept: "application/json" },
-      cache: "no-store"
-    });
-    const text = await response.text();
-    const payload = text ? JSON.parse(text) : null;
-    return NextResponse.json(payload, { status: response.status });
+    const users = await fetchQuery(api.users.list, { id: userId });
+    const user = users[0];
+    if (!user) {
+      return NextResponse.json({ message: "User not found" }, { status: 404 });
+    }
+    return NextResponse.json(user);
   } catch (error) {
-    return NextResponse.json({ message: error instanceof Error ? error.message : "Could not load profile" }, { status: 404 });
+    return NextResponse.json(
+      { message: error instanceof Error ? error.message : "Could not load profile" },
+      { status: 404 }
+    );
   }
 }
 
@@ -29,23 +31,26 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json();
   try {
-    const response = await fetch(getBackendUrl("/api/profile/update"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        userId,
-        username: body?.username,
-        fullName: body?.fullName,
-        organisation: body?.organisation,
-        dob: body?.dob
-      }),
-      cache: "no-store"
+    const user = await fetchMutation(api.users.updateProfile, {
+      userId,
+      username: body?.username,
+      fullName: body?.fullName,
+      organisation: body?.organisation,
+      dob: body?.dob
     });
-
-    const text = await response.text();
-    const payload = text ? JSON.parse(text) : null;
-    return NextResponse.json(payload, { status: response.status });
+    return NextResponse.json(user);
   } catch (error) {
-    return NextResponse.json({ message: error instanceof Error ? error.message : "Could not update profile" }, { status: 400 });
+    const message = error instanceof Error ? error.message : "Could not update profile";
+    if (message.includes("USERNAME_TAKEN")) {
+      return NextResponse.json({ message: "Username taken" }, { status: 409 });
+    }
+    if (message.includes("INVALID_USERNAME")) {
+      return NextResponse.json({ message: "Invalid username" }, { status: 400 });
+    }
+    if (message.includes("USER_NOT_FOUND")) {
+      return NextResponse.json({ message: "User not found" }, { status: 404 });
+    }
+    return NextResponse.json({ message }, { status: 400 });
   }
 }
+
